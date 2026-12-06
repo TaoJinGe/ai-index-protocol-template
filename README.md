@@ -14,7 +14,7 @@ Create a new repository from it, and the `docs/` skeleton plus a project-level `
 
 在本仓库页面点 **Use this template → Create a new repository**，输入你自己的项目名。
 
-这样得到的是一份**干净的新仓库**：没有本仓库的提交历史，`docs/` 骨架和四个索引目录都已就位。
+这样得到的是一份**干净的新仓库**：没有本仓库的提交历史，`docs/` 骨架、四个索引目录及 TODO 目录都已就位。
 
 **2. 克隆到本地**
 
@@ -31,10 +31,10 @@ cd <你的项目名>
 按 docs/AI_SYSTEM_RULES.md 接入本项目：先读 docs/AI_SYSTEM_RULES.md
 和 docs/AI项目开发补充指南.md，然后基于当前真实文件系统生成
 docs/root/、docs/tree/、docs/flow-root/、docs/flow-tree/ 四类索引。
-本次只生成索引，不修改任何业务代码；无法确认的链路标记为「待确认」，不要编造。
+本次仅接入索引及对应任务清单，不修改任何业务代码；无法确认的链路标记为「待确认」，不要编造。
 ```
 
-> 这一步是**唯一需要手动点火的一次**。之后每次开发，Agent 都会先读索引再动手，
+> 这一步是**唯一需要手动点火的一次**。之后每次开发，Agent 都会先读索引、建立 TODO，再逐项执行，
 > 相关内容已写进本仓库根目录的 `AGENTS.md`，不会再出现「忘了先建地图就乱改代码」。
 
 ---
@@ -52,7 +52,10 @@ docs/root/、docs/tree/、docs/flow-root/、docs/flow-tree/ 四类索引。
     ├── root/.gitkeep               # 一级目录索引 ROOT_MAP_*.md 生成于此
     ├── tree/.gitkeep               # 二级文件索引 <path>.md 生成于此
     ├── flow-root/.gitkeep          # 功能域总览 FLOW_ROOT_MAP_*.md 生成于此
-    └── flow-tree/.gitkeep          # 功能链路 FLOW_*.md 生成于此
+    ├── flow-tree/.gitkeep          # 功能链路 FLOW_*.md 生成于此
+    └── todo/                       # 开发任务清单（随代码同步）
+        ├── .gitkeep
+        └── completed/.gitkeep      # 已完成任务归档
 ```
 
 ### 四个目录为什么是空的
@@ -68,6 +71,17 @@ docs/root/、docs/tree/、docs/flow-root/、docs/flow-tree/ 四类索引。
 
 ---
 
+## TODO 开发任务管理
+
+- 开发前建立 Markdown 清单，简单任务单文件，复杂任务采用总任务与子任务文件。
+- 每条待办使用 Markdown 复选框，完成并验证后立即勾选。
+- 未完成任务放在 `docs/todo/`，已完成任务移入 `docs/todo/completed/`。
+- 不创建其他 TODO 子目录，不预置虚假任务。
+- TODO 随代码和索引提交同步，新会话可恢复进度。
+- 不记录敏感信息；详细规则见补充指南第 15 节。
+
+---
+
 ## 这套协议在解决什么
 
 AI 编程真正危险的地方通常不是「不会写代码」，而是：
@@ -77,12 +91,13 @@ AI 编程真正危险的地方通常不是「不会写代码」，而是：
 - 改动范围不可控，新功能覆盖旧功能
 - 项目越改越乱，几个月后连作者自己都忘了链路
 
-协议用两张地图解决：
+协议用两张地图和一套任务清单解决：
 
 | 地图 | 文件 | 回答什么问题 |
 |---|---|---|
 | 文件地图 | `docs/root/` + `docs/tree/` | **我该改哪个文件？** |
 | 功能链路地图 | `docs/flow-root/` + `docs/flow-tree/` | **我改这里会影响谁？** |
+| TODO 任务清单 | `docs/todo/` | **接下来做什么、做到哪里？** |
 
 配套的强制约束：单文件 ≤ 300 行、单文件单职责、`FLOW_ID` 唯一编号、修改前后必须同步索引。
 
