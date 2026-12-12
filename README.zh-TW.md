@@ -1,0 +1,69 @@
+# AI Coding Rules
+
+[English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [Español](README.es.md) · [日本語](README.ja.md)
+
+**為 AI Coding 與 Vibe Coding 提供簡單實用的開發規則**
+
+這是免費的 GitHub 範本儲存庫，不是需要安裝的軟體。直接用它建立自己的專案，取得精準定位、設計知識管理與開發驗證流程。
+
+## 立即開始：建立自己的專案儲存庫
+
+1. 在本儲存庫 GitHub 頁面點選 **Use this template → Create a new repository**（使用範本建立新儲存庫）。
+2. 填入自己的專案名稱，選擇公開或私有，建立獨立儲存庫，而非 Fork。
+3. 從新儲存庫的 **Code** 按鈕取得複製網址，clone 至電腦，以 AI 程式開發工具開啟。
+4. 向具有專案讀寫權限的 AI Agent 傳送以下指令：
+
+```text
+讀取 AGENTS.md，使用繁體中文初始化本專案。
+```
+
+AI 安裝中文規則、核對完整性、只清理未修改的其他範本語言副本，建立真實索引並回報。確認導入結果後才開發功能。GitHub 不會自動執行初始化。工具若不自動讀取 AGENTS.md（例如 Claude Code），請明確要求讀取；純聊天工具需提供檔案或使用具有工作區權限的 Agent。
+
+## 為何使用？
+
+- 以索引導覽減少無必要的原始碼讀取與上下文消耗。
+- 修改前追蹤功能相依，保護既有功能。
+- 跨工作階段、跨 Agent 保存設計思想與開發進度。
+- 確定性檢查交給程式，異常交給 AI 判斷。
+
+## 核心工作原理
+
+- **ROOT + TREE** — 程式碼在哪裡、負責什麼？
+- **FLOW_ROOT + FLOW_TREE** — 修改影響哪些功能及相依？
+- **design/product** — 做什麼、為何做？
+- **design/technical** — 如何實作、為何如此實作？
+- **todo** — 還要做什麼、哪些已驗證？
+- **自動化檢查** — 機械規則及引用是否一致？
+
+讀規則 → 查相關索引及設計 → 分析影響 → 建立TODO → 開發測試 → 同步索引設計 → 必要檢查 → 歸檔。
+
+## 初始化後的專案結構
+
+```text
+AGENTS.md
+README.md
+LICENSE
+docs/
+├── RULES.md
+├── root/
+├── tree/
+├── flow-root/
+├── flow-tree/
+├── todo/
+│   └── completed/
+└── design/
+    ├── product/
+    └── technical/
+```
+
+範本在 languages/ 保存五種語言規則，並提供五份README。只安裝所選工作語言到 AGENTS.md 與 docs/RULES.md，其他未修改的範本語言副本只清理一次。索引、TODO及設計目錄刻意為空；功能模組依真實需求產生。實際專案的對外README及介面可獨立決定多語言。
+
+## 相容性與使用界線
+
+不綁定技術堆疊，適用網站、桌面、行動端、後端、函式庫、命令列等長期維護專案。支援能讀寫專案的 Agent（如 Codex、Cursor、Claude Code，必要時明確要求讀取 AGENTS.md）。不強制執行環境或檢查指令碼，優先重用工具，有收益才建立長期檢查。規則可引導AI，但不保證絕對遵守、Token必然下降或無Bug。一次性小Demo可簡化。
+
+[閱讀完整繁體中文規則](languages/zh-TW/RULES.md)
+
+## 授權條款
+
+[MIT](LICENSE)
