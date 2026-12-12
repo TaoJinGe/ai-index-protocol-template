@@ -1,95 +1,25 @@
-# 项目工作规范（AI 文件系统索引协议）
+# AI Coding Rules — template setup
 
-本文件是「AI 编程文件系统索引协议」的**项目级触发器**，随仓库一起分发。
-它只负责一件事：把 Agent 逼进 `docs/` 里的索引体系，让改代码这件事从「全项目扫描」变成「按地图导航」。
+This is the **uninitialized multilingual template**, not an initialized project. Do not implement business features before setup and index approval. No shell runtime or installer is required: an agent with repository read/write access performs these steps. If write access is unavailable, report that and do not claim completion.
 
-本文件**不重复** Git 提交、回滚、排错等通用工程规范——那些由用户全局规范负责（如 `~/.dsh/AGENTS.md`）。
-若本文件与 `docs/AI_SYSTEM_RULES.md` 冲突，一律以 `docs/AI_SYSTEM_RULES.md` 为准。
+## Choose a working language
 
-## 一、强制阅读顺序
+- English: `en` — Initialize this project in English.
+- 简体中文: `zh-CN` — 使用简体中文初始化本项目。
+- 繁體中文: `zh-TW` — 使用繁體中文初始化本專案。
+- Español: `es` — Inicializa este proyecto en español.
+- 日本語: `ja` — 日本語でこのプロジェクトを初期化してください。
 
-只要本次任务涉及项目文件改动，动手前必须按顺序完整读取：
+If no language is explicitly chosen, ask once. An explicit request to initialize in a language authorizes the template-only cleanup below. Never infer authorization from the user's language.
 
-1. `docs/AI_SYSTEM_RULES.md` —— 唯一规则文件，不可拆分、不可省略
-2. `docs/AI项目开发补充指南.md` —— 项目级补充约束，必须读取第 0 节的项目属性并判定专项规则适用范围
-3. 检查 `docs/todo/` 中与本次需求相关的未完成任务，恢复已记录的进度
-4. 本次任务相关的 `docs/root/ROOT_MAP_*.md` 与 `docs/tree/*.md`
-5. 涉及页面、按钮、表单、链接、弹窗、上传、下载、API、数据库、状态、后台操作的，再读相关的 `docs/flow-root/FLOW_ROOT_MAP_*.md` 与 `docs/flow-tree/*.md`
+## Bootstrap (once per new project)
 
-每次改动前按补充指南第 0 节执行：通用规则始终生效，专项规则仅在对应属性和区域启用时生效；不得把 SEO、新标签页、安装包发布或自动更新强加给不适用的项目。首次索引接入完成后、业务开发前记录项目属性；后续维护沿用已记录的属性，模板同步不得覆盖。
+1. Confirm the target repository is the user's project, not the upstream template (TaoJinGe/ai-index-protocol-template or TaoJinGe/ai-coding-rules, including a local clone used for template maintenance). For upstream maintenance, preserve all translations, follow the applicable rules in languages/en/RULES.md and maintain language parity; do not run setup or invent business indexes. If the target is unclear, stop before edits.
+2. Check the working tree and existing files. Read only the selected `languages/<locale>/AGENTS.md`, `languages/<locale>/RULES.md` and the corresponding README listed below. Verify both rule files are complete, have matching locale/version markers and contain no placeholders except project properties. If missing or inconsistent, stop; do not synthesize replacements.
+3. Copy the selected AGENTS.md to the root and selected RULES.md to docs/RULES.md. Do not overwrite existing customized rules or README without explicit approval. The selected README may become a single-language starter README (remove template language links and upstream-only usage steps, retain a truthful project introduction; never invent project facts). If a real project README exists, preserve it. Record actual project properties in RULES.md as known; leave unknowns pending.
+4. Verify the copies and resolve local links before cleanup. Delete ONLY unmodified template-owned files listed here: languages/{en,zh-CN,zh-TW,es,ja}/{AGENTS.md,RULES.md}, README.zh-CN.md, README.zh-TW.md, README.es.md, README.ja.md. Keep the new root AGENTS.md, docs/RULES.md, README.md, LICENSE and all index/TODO/design directories. Remove empty language directories only. Before deleting, verify the files are still template copies (compare against the original template/version or known pre-setup content); preserve and report unknown/modified files. Do not use a recursive wildcard deletion, touch user translations or rewrite Git history.
+5. Re-read the installed root AGENTS.md and docs/RULES.md. Follow their first-index bootstrap, only build true indexes and a real setup TODO, report results and wait for user approval before business development. Empty projects legitimately have no business flows. On reruns, if installed rules exist, do not repeat language cleanup; resume unfinished setup safely, checking remaining files. If state is ambiguous, report it instead of overwriting.
 
-## 二、索引缺失时怎么办（自举规则）
+README mapping: en → README.md; zh-CN → README.zh-CN.md; zh-TW → README.zh-TW.md; es → README.es.md; ja → README.ja.md. For non-English setup, read the selected README before replacing root README; preserve customized content.
 
-**情形 A：两份规则文档缺失、不可读或明显不完整**
-
-暂停一切项目文件改动，告知用户具体缺哪一份、缺什么，等补齐后再继续。不得跳过、不得自建替代文件。
-
-**情形 B：规则文档在，但四棵索引树为空**
-
-`docs/root/`、`docs/tree/`、`docs/flow-root/`、`docs/flow-tree/` 四个目录由模板自带（用 `.gitkeep` 占位），
-所以「目录存在但只有 `.gitkeep`」＝ **尚未接入协议**，不是「没有索引也照样能改」。
-
-此时本轮的唯一任务是**生成索引**：读取真实文件系统，按 `AI_SYSTEM_RULES.md` 第六、七、十三章生成四类索引文件，**不修改任何业务代码**。
-生成完成后向用户报告索引结果，得到确认再转入正常开发。初次接入仅允许建立真实的索引接入任务清单，不得提前开展业务开发。
-
-> 这条是为了破一个真实的死锁：规则要求「先读 ROOT_MAP 再读代码」，
-> 而新项目还没有 ROOT_MAP，生成 ROOT_MAP 又必须先读代码。
-> 自举只能由这一条显式授权。
-
-## 三、改代码之前
-
-严格按 `docs/AI_SYSTEM_RULES.md` 第八章执行：
-
-```text
-Step 1  读规则
-Step 2  读 ROOT_MAP 判断目标区域   ← 禁止在读到 ROOT_MAP 之前直接读真实代码
-Step 3  定位目标 TREE_MAP
-Step 3.5 变更影响分析              ← 未完成禁止改代码
-Step 4  只读 1~3 个必要代码文件
-Step 4.5 创建或更新 TODO（修改业务代码前）
-Step 5  按 TODO 逐项修改、验证、打钩
-Step 6  同步更新索引、验收并归档 TODO
-```
-
-影响分析必须逐条回答：
-
-- 本次涉及哪些文件
-- 涉及哪些 `FLOW_ID`，是否新增
-- 是否影响已有功能链路、关联功能
-- 是否影响 API、数据库、状态、权限、跳转、公共区域
-- 需要同步更新哪些 `ROOT_MAP` / `TREE_MAP` / `FLOW_ROOT_MAP` / `FLOW_TREE`
-
-TODO 必须遵循补充指南第 15 节：简单任务单文件，复杂任务采用总任务与子任务文件；每项验证后立即勾选。未完成任务不得归档，不得跳过必要验收。
-
-## 四、改完之后
-
-只要发生下列任一变化，必须回写索引，**改完不回写视为未完成**：
-
-- 新增、删除、移动、拆分文件
-- 新增或修改页面动作、按钮、表单、链接
-- 修改 API、数据库影响、状态变化
-- 修改上传、下载、登录、注册、保存、删除、扣费、充值、后台操作
-- 改变功能之间的关联关系
-
-必须同步：对应的 `docs/root/`、`docs/tree/`、`docs/flow-root/`、`docs/flow-tree/`。
-
-完成任务后将对应 TODO 移入 `docs/todo/completed/`，修正关联链接，并同步相关索引。TODO 随代码与索引提交，在已授权的 Git 推送中同步至 GitHub。
-
-完成后核对项目属性与本次实际执行的专项规则；发现越界须修正。
-
-回复用户时必须明确说明：TODO 完成及归档状态、专项规则适用性、索引是否已同步、300 行限制是否满足、职责拆分是否完成、剩余例外文件及原因。
-
-## 五、硬约束速查
-
-- ✘ 全项目扫描
-- ✘ 同时打开所有目录文件
-- ✘ 忽略 ROOT_MAP 直接改代码
-- ✘ 未建立 TODO 就修改业务代码
-- ✘ 未验证就勾选 TODO
-- ✘ 改完不更新索引
-- ✘ 索引里写不存在的结构（必须来源于真实文件系统）
-- ✘ 单文件超过 300 行
-- ✘ 单文件承担多个业务职责（UI + 业务逻辑混写）
-- `FLOW_ID` 全局唯一；功能废弃不删除记录，标记「状态：已废弃 / 替代 FLOW_ID / 废弃原因」
-
-完整规则、格式示例、生成条件全部在 `docs/AI_SYSTEM_RULES.md`，本文件只做触发与摘要。
+GitHub copies template files as-is; it does not run setup automatically. Agents that do not discover AGENTS.md automatically must be explicitly instructed to read it (e.g. Claude Code). No Git commit, push, deployment or release without applicable authorization.
